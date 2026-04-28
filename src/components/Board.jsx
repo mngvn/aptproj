@@ -7,7 +7,7 @@ import { useBoard } from '../hooks/useBoard'
 
 const AptMap = lazy(() => import('./AptMap'))
 
-export default function Board() {
+export default function Board({ user, onSignOut }) {
   const { state, addCard, updateCard, deleteCard, moveCard, setMapLocation, setMapView } = useBoard()
   const [showAdd, setShowAdd] = useState(false)
   const [editCard, setEditCard] = useState(null)
@@ -97,6 +97,20 @@ export default function Board() {
           >
             {sidebarOpen ? '▶ Hide board' : '◀ Show board'}
           </button>
+          {user && (
+            <div className="flex items-center gap-2 pl-2 ml-1 border-l border-slate-200/60">
+              <span className="text-xs text-slate-600 hidden sm:block" title={user.username}>
+                👤 {user.username}
+              </span>
+              <button
+                onClick={onSignOut}
+                className="text-xs text-slate-500 hover:text-slate-700 px-2 py-1 rounded-lg hover:bg-white/60 transition-colors"
+                title="Sign out"
+              >
+                Sign out
+              </button>
+            </div>
+          )}
         </div>
       </header>
 
