@@ -36,13 +36,22 @@ export function useBoard() {
       mapCenter: null,
       mapZoom: 13,
       searchLocation: null,
+      searchCity: null,
+      searchState: null,
     }
   })
 
   useEffect(() => { save(state) }, [state])
 
-  function setMapLocation(center, zoom, label) {
-    setState(prev => ({ ...prev, mapCenter: center, mapZoom: zoom ?? prev.mapZoom, searchLocation: label ?? prev.searchLocation }))
+  function setMapLocation(center, zoom, label, city = null, state = null) {
+    setState(prev => ({
+      ...prev,
+      mapCenter: center,
+      mapZoom: zoom ?? prev.mapZoom,
+      searchLocation: center ? (label ?? prev.searchLocation) : null,
+      searchCity: center ? (city ?? prev.searchCity) : null,
+      searchState: center ? (state ?? prev.searchState) : null,
+    }))
   }
 
   function setMapView(center, zoom) {
